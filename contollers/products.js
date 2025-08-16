@@ -113,9 +113,9 @@ const addProducts = async (req, res) => {
 }
 
 const deleteProducts = async (req, res) => {
-  const { id } = req.params
-
   try {
+    const { id } = req.params
+
     const checkForValidId = mongoose.Types.ObjectId.isValid(id)
     if (!checkForValidId) {
       return res.status(400).json({
